@@ -104,10 +104,13 @@ h1,h2{font-family:Sora,sans-serif}.kick{font:500 .75rem "IBM Plex Mono",monospac
 a.btn[href="/contact"]{box-shadow:0 0 28px #8B4DFF99}
 body::before,body::after{content:"";position:fixed;z-index:-1;width:90vw;height:40vh;border-radius:50%;filter:blur(60px);pointer-events:none;background:radial-gradient(closest-side,#8B4DFF33,transparent);top:12vh;left:-20vw;animation:drift 28s ease-in-out infinite alternate}
 body::after{top:62vh;left:45vw;background:radial-gradient(closest-side,#E8C9A01f,transparent);animation-duration:40s}
-@keyframes drift{to{transform:translateX(22vw)}}@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}</style>
+@keyframes drift{to{transform:translateX(22vw)}}@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}#earth{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none}
+body::before,body::after{translate:0 var(--sy,0)}
+main p,main h1,main h2,main h3{text-shadow:0 2px 14px #07060B}
+@media(max-width:760px){#earth{opacity:.6}}</style>
 </head>
 <body>
-<canvas id="universe" aria-hidden="true"></canvas>
+<canvas id="universe" aria-hidden="true"></canvas><canvas id="earth" aria-hidden="true"></canvas>
 <nav aria-label="Main">
 <a href="/"><img src="/logo.png" alt="Veltrix Technologies" onerror="this.replaceWith('[Veltrix logo]')"></a>
 <button id="menu" class="btn alt" aria-expanded="false" aria-controls="links">Menu</button>
@@ -203,4 +206,32 @@ if(run)run.onclick=()=>document.querySelectorAll(".flow p").forEach((p,i)=>{p.cl
 const q=new URLSearchParams(location.search).get("s");
 if(q) document.querySelectorAll("[name=service]").forEach(c=>c.checked=c.value===(q==="Additional services"?"Other":q));
 </script>
-</body></html>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script><script>
+(()=>{if(!window.THREE)return;let R3;const cv=document.getElementById("earth");try{R3=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true})}catch(e){return}
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches,scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,50);cam.position.z=4.3;
+const g=new THREE.Group();scene.add(g);
+const L=new THREE.TextureLoader(),base="https://cdn.jsdelivr.net/npm/three-globe@2.31.0/example/img/";
+const vs="varying vec2 u;varying vec3 n;void main(){u=uv;n=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}";
+const mat=new THREE.ShaderMaterial({uniforms:{night:{value:L.load(base+"earth-night.jpg")},water:{value:L.load(base+"earth-water.png")}},vertexShader:vs,fragmentShader:`uniform sampler2D night,water;varying vec2 u;varying vec3 n;void main(){vec3 t=texture2D(night,u).rgb;float land=1.-texture2D(water,u).r;float city=smoothstep(.22,.8,max(t.r,t.g));float light=max(dot(n,normalize(vec3(-.5,.6,.6))),0.);float rim=pow(1.-max(n.z,0.),2.5);vec3 c=mix(vec3(.012,.008,.035),vec3(.07,.055,.16),land)*(.6+light)+t*land*.25+city*vec3(.85,.65,1.)*1.6+rim*vec3(.45,.2,.95);gl_FragColor=vec4(c,1.);}`});
+g.add(new THREE.Mesh(new THREE.SphereGeometry(1,96,96),mat));
+scene.add(new THREE.Mesh(new THREE.SphereGeometry(1.13,64,64),new THREE.ShaderMaterial({vertexShader:vs,fragmentShader:"varying vec3 n;void main(){float a=pow(max(.62-dot(n,vec3(0,0,1.)),0.),3.);gl_FragColor=vec4(.5,.25,1.,1.)*a*1.6;}",side:THREE.BackSide,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false})));
+const ico=new THREE.IcosahedronGeometry(1.08,3),net=new THREE.Group();
+net.add(new THREE.LineSegments(new THREE.WireframeGeometry(ico),new THREE.LineBasicMaterial({color:0x8b4dff,transparent:true,opacity:.22})));
+net.add(new THREE.Points(ico,new THREE.PointsMaterial({color:0xd9c2ff,size:.018,transparent:true,opacity:.9})));g.add(net);
+let W,H,drag=0,tilt=0,auto=0,px=null,py;
+function size(){W=innerWidth;H=innerHeight;R3.setPixelRatio(Math.min(devicePixelRatio,2));R3.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()}
+size();addEventListener("resize",size);
+const free=e=>!e.closest("a,button,input,select,textarea,label,nav,iframe");
+function start(x,y,t){const s=W<760;if(free(t)&&x>W*(s?.3:.45)){px=x;py=y}}
+function move(x,y){if(px===null)return;drag+=(x-px)*.006;tilt=Math.max(-.6,Math.min(.6,tilt+(y-py)*.003));px=x;py=y}
+addEventListener("mousedown",e=>start(e.clientX,e.clientY,e.target));addEventListener("mousemove",e=>move(e.clientX,e.clientY));addEventListener("mouseup",()=>px=null);
+addEventListener("touchstart",e=>start(e.touches[0].clientX,e.touches[0].clientY,e.target),{passive:true});
+addEventListener("touchmove",e=>move(e.touches[0].clientX,py),{passive:true});addEventListener("touchend",()=>px=null);
+let y=scrollY;
+(function loop(){requestAnimationFrame(loop);if(document.hidden)return;y+=(scrollY-y)*(calm?1:.06);
+const p=y/Math.max(1,document.documentElement.scrollHeight-H),s=W<760;if(!calm&&px===null)auto+=.0007;
+const hh=Math.tan(35*Math.PI/360)*4.3,hw=hh*cam.aspect,k=Math.min(s?hw*.9:hw*.55,hh*.78);
+g.scale.setScalar(k);scene.children[1].scale.setScalar(k);
+g.position.set(hw*(s?.6:.52),(s?-.25:-.05)*hh+(calm?0:Math.sin(p*3.14)*.18),0);scene.children[1].position.copy(g.position);
+g.rotation.set(.15+tilt,-2+(calm?0:p*3.5)+drag+auto,0);net.rotation.y=auto*.6;
+document.body.style.setProperty("--sy",y*-.08+"px");R3.render(scene,cam)})()})();</script></body></html>
