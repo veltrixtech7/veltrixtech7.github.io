@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pricing | Veltrix Technologies</title>
+<meta name="description" content="Veltrix Technologies builds websites, manages social media and automates business processes.">
+<meta property="og:title" content="Veltrix Technologies">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Sora:wght@600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<style>
+:root{--bg:#08080D;--deep:#0D0A13;--mid:#160D26;--p:#792BFF;--b:#9B5CFF;--lime:#C6A8FF;--mute:#AAA6B5}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:#fff;font:16px/1.65 Manrope,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Unbounded,sans-serif;line-height:1.2}
+h1{font-size:clamp(1.9rem,6.5vw,4.2rem);max-width:15ch}
+h2{font-size:clamp(1.5rem,4vw,2.4rem);margin-bottom:16px}
+h3{font-size:1.05rem;margin-bottom:8px}
+p{color:var(--mute);max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+section,footer{padding:72px max(20px,calc((100% - 1100px)/2))}
+section:nth-of-type(even){background:var(--deep)}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:10px 20px;background:#08080De6}
+nav img{height:42px;vertical-align:middle}
+#links{display:flex;gap:20px;align-items:center}
+#links a{text-decoration:none;font-size:.9rem}
+#menu{display:none}
+.btn{display:inline-block;background:var(--lime);color:#08080D!important;border:0;padding:12px 20px;font:600 .95rem Manrope,sans-serif;text-decoration:none;cursor:pointer;border-radius:4px}
+.alt{background:none;color:#fff!important;border:1px solid var(--b)}
+#home{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:22px;overflow:hidden}
+#home>*:not(canvas){position:relative}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:28px}
+.card{background:var(--mid);border-top:2px solid var(--p);padding:22px}
+.price{font:700 1.5rem Unbounded,sans-serif;margin:6px 0}
+ul{padding-left:18px;color:var(--mute);margin:10px 0 16px}
+ol{margin-top:20px;list-style:none;border-left:2px solid var(--p);padding-left:20px}
+ol li{margin-bottom:20px}
+form{display:grid;gap:12px;max-width:640px;margin-top:24px}
+input,select,textarea{width:100%;padding:12px;background:var(--mid);border:1px solid #3a2d57;color:#fff;font:inherit;border-radius:4px}
+fieldset{border:1px solid #3a2d57;padding:12px}
+fieldset label{display:block}fieldset input{width:auto;margin-right:8px}
+.hp{position:absolute;left:-9999px}
+.social{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:12px;margin-top:20px}
+.social>*{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 4px;background:var(--mid);text-decoration:none;font-size:.85rem}
+.social a:hover{box-shadow:0 0 20px #792BFF88}
+.social i{font-size:1.6rem;color:var(--b)}
+.social span{opacity:.6}
+@media(max-width:760px){
+#menu{display:block}
+#links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--deep);flex-direction:column;padding:20px}
+#links.open{display:flex}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@view-transition{navigation:auto}
+main>section:first-child{padding-top:130px}
+h1{margin-bottom:16px}
+#links a[aria-current]:not(.btn){color:var(--b);text-decoration:underline}
+.hero{background:radial-gradient(circle at 85% 10%,#792BFF55,transparent 55%),var(--mid)}
+:root{--bg:#08070C;--deep:#08070C;--mid:#25103f55;--p:#873BFF;--b:#C6A8FF;--lime:#C6A8FF;--mute:#D5D0DE}
+body{font-family:Inter,sans-serif;background:#08070C}
+#universe{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1}
+section,section:nth-of-type(even),.hero{background:none;padding-top:110px;padding-bottom:110px}
+h1,h2{font-family:Sora,sans-serif;letter-spacing:-.04em;font-weight:700}
+h1{font-size:clamp(2.5rem,8.5vw,6.8rem);line-height:1.02;max-width:13ch;margin-bottom:28px}
+h2{font-size:clamp(2rem,5.5vw,4.2rem);line-height:1.08;max-width:16ch}
+h3{font-family:"Space Grotesk",sans-serif;font-size:1.35rem}
+#home{min-height:100svh}
+.kick{font:600 .75rem "Space Grotesk",sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#C6A8FF}
+nav{background:#08070Cb3;backdrop-filter:blur(14px)}
+.btn{background:#873BFF;color:#fff!important;border-radius:0;text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;padding:15px 24px;transition:.3s}
+.btn:hover{box-shadow:0 0 32px #873BFFaa;transform:translateY(-2px)}
+.alt{background:none;border:1px solid #D5D0DE55}
+.card{background:linear-gradient(160deg,#25103f88,#08070C99);border-top:1px solid #C6A8FF66}
+.row3{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;border-top:1px solid #C6A8FF33;padding:64px 0}
+.row3:nth-of-type(even)>:first-child{order:2}
+.line{display:block;text-decoration:none;border-top:1px solid #C6A8FF33;padding:34px 0;font:600 clamp(1.5rem,4.5vw,3.2rem) Sora,sans-serif;transition:.35s}
+.line small{display:block;font:400 1rem Inter,sans-serif;color:#D5D0DE}
+.line:nth-child(even){padding-left:14%}.line:hover{color:#C6A8FF;transform:translateX(12px)}
+.demo{min-height:240px;border:1px solid #C6A8FF44;padding:20px;background:#08070Ccc;margin-top:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tabs button{background:none;color:#D5D0DE;border:1px solid #C6A8FF44;padding:9px 14px;cursor:pointer;font:inherit}
+.tabs [aria-pressed=true]{background:#873BFF;color:#fff}
+.site{margin:auto;transition:width .5s;width:100%;border:1px solid #D5D0DE44;padding:18px}
+.site i{display:block;height:10px;background:#873BFF66;margin-top:10px}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.posts div{aspect-ratio:4/5;background:linear-gradient(150deg,#873BFF,#25103F);padding:10px;font:600 .9rem Sora,sans-serif;display:flex;align-items:end}
+.posts div:nth-child(2){background:#D5D0DE;color:#08070C}.posts div:nth-child(3){background:#08070C;border:1px solid #873BFF}
+.flow p{border-left:2px solid #C6A8FF33;padding:8px 16px;transition:.4s}.flow p.on{border-color:#873BFF;background:#873BFF33}
+.rv{opacity:0;transform:translateY(30px);transition:.8s}.rv.in{opacity:1;transform:none}
+@media(max-width:760px){.row3{grid-template-columns:1fr}.row3:nth-of-type(even)>:first-child{order:0}.line:nth-child(even){padding-left:0}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<canvas id="universe" aria-hidden="true"></canvas>
+<nav aria-label="Main">
+<a href="/"><img src="/logo.png" alt="Veltrix Technologies" onerror="this.replaceWith('[Veltrix logo]')"></a>
+<button id="menu" class="btn alt" aria-expanded="false" aria-controls="links">Menu</button>
+<div id="links">
+<a href="/">Home</a><a href="/about">About</a><a href="/services">Services</a><a href="/portfolio/">Our work</a><a href="/pricing" aria-current="page">Pricing</a><a href="/contact" class="btn">Contact us</a>
+</div>
+</nav>
+<main><section class="hero" id="pricing">
+<h1>Pricing in USD</h1>
+<p>Final quotes depend on project scope and complexity.</p>
+<div id="prices"></div>
+</section></main>
+<footer><p>Building digital experiences. Empowering business growth.</p><p>veltrixtechnologies7@gmail.com · © 2026 Veltrix Technologies · <a href="#">Back to top</a></p></footer>
+<script>
+// EDIT ME: add your Supabase details to receive enquiries in a database
+const SUPABASE_URL = "", SUPABASE_ANON_KEY = "";
+const $ = s => document.querySelector(s) || document.createElement("canvas");
+
+// EDIT ME: prices
+const prices = {
+ "Website development": [["Essential","$100","Professional design, key business sections, mobile layout, contact details, basic navigation and SEO"],["Professional","$200","Advanced design, multiple sections or pages, enquiry forms, improved user experience, basic SEO"],["Premium","$400","Advanced layouts, animations, larger content structure, advanced enquiries, enhanced SEO foundations"],["Enterprise","Custom","Custom features, complex integrations and specialised functions"]],
+ "Social media management": [["Starter","$100/month","8 posts, 1 platform, captions and hashtags, basic strategy, monthly report"],["Growth","$225/month","12 posts, 4 reels, up to 2 platforms, content calendar, captions, analytics, brand consistency"],["Elite","$350/month","16 posts, 8 reels, up to 3 platforms, advanced and campaign strategy, analytics, brand development, priority support"]],
+ "Business automation": [["Starter","From $150","Enquiry collection, form integration, email notifications, basic lead organisation"],["Business","From $350","Enquiry and follow-up workflows, appointment requests, database integration, reporting"],["Advanced","Custom","CRM and multiple system integrations, AI-assisted support, custom workflows, advanced reporting"]],
+ "Additional services": [["Logo and brand identity","From $75",""],["Graphic design","From $15 per design",""],["Business email setup","From $35",""],["Website maintenance","From $35/month",""],["SEO optimisation","From $100",""],["Custom landing pages","From $75",""]]
+};
+const notes = {"Social media management":"Monthly plans. Ad budgets, on-site filming and extras are quoted separately.","Business automation":"Third-party subscriptions and maintenance may cost extra."};
+$("#prices").innerHTML = Object.entries(prices).map(([cat,list]) => `<h3 style="margin-top:36px">${cat}</h3><p>${notes[cat]||""}</p><div class="grid">${list.map(([n,p,d]) => `<div class="card"><h3>${n}</h3><div class="price">${p}</div><p>${d}</p><br><a class="btn alt" href="/contact?s=${encodeURIComponent(cat)}">Enquire</a></div>`).join("")}</div>`).join("");
+
+
+const services = ["Website development","Social media management","Business automation","Branding and graphic design","Other"];
+$("#svc").insertAdjacentHTML("beforeend", services.map(s => `<label><input type="checkbox" name="service" value="${s}">${s}</label>`).join(""));
+document.addEventListener("click", e => {
+ const s = e.target.dataset && e.target.dataset.s;
+ if (s) { const v = s === "Additional services" ? "Other" : s; document.querySelectorAll("[name=service]").forEach(c => c.checked = c.value === v); }
+ if (e.target.closest("#links a")) toggle(false);
+});
+function toggle(open){ $("#links").classList.toggle("open",open); $("#menu").setAttribute("aria-expanded",open); }
+$("#menu").onclick = () => toggle(!$("#links").classList.contains("open"));
+
+$("#form").onsubmit = async e => {
+ e.preventDefault();
+ const f = new FormData(e.target), out = $("#status"), send = $("#send");
+ if (f.get("website")) return;
+ const data = Object.fromEntries(f); delete data.website;
+ data.service = f.getAll("service").join(", ");
+ if (!data.service) return out.textContent = "Choose at least one service.";
+ if (!SUPABASE_URL) {
+  const text = Object.entries(data).map(([k,v]) => k+": "+v).join("\n");
+  location.href = "mailto:veltrixtechnologies7@gmail.com?subject=Project enquiry&body=" + encodeURIComponent(text);
+  return out.textContent = "Your email app should open with the enquiry. Press send there to deliver it.";
+ }
+ send.disabled = true; out.textContent = "Sending…";
+ try {
+  const r = await fetch(SUPABASE_URL+"/rest/v1/enquiries", {method:"POST", headers:{apikey:SUPABASE_ANON_KEY, Authorization:"Bearer "+SUPABASE_ANON_KEY, "Content-Type":"application/json"}, body:JSON.stringify(data)});
+  if (!r.ok) throw 0;
+  e.target.reset(); out.textContent = "Enquiry received. We’ll be in touch.";
+ } catch { out.textContent = "That didn’t send. Try again or message us on WhatsApp."; }
+ send.disabled = false;
+};
+
+
+const u=document.getElementById("universe"),x=u.getContext("2d"),calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W,H,mx=0,my=0;
+const N=innerWidth<760?55:120,pts=Array.from({length:N},()=>[Math.random()*2-1,Math.random()*2-1,Math.random()*2-1]);
+function size(){W=u.width=innerWidth;H=u.height=innerHeight;if(calm)draw(0)}
+function proj([a,b,c],r){const s=Math.sin(r),o=Math.cos(r),X=a*o-c*s,Z=a*s+c*o,k=2.6/(3.2+Z),m=Math.max(W,H)*.55;return[W*.62+(X+mx*.15)*m*k,H*.45+(b+my*.15)*m*k,k]}
+function draw(t){
+ const r=t*.00004+scrollY*.0006;x.clearRect(0,0,W,H);
+ const gx=W*(.7+.15*Math.sin(t*.0001)),g=x.createRadialGradient(gx,H*.35,0,gx,H*.35,Math.max(W,H)*.7);
+ g.addColorStop(0,"#25103Fcc");g.addColorStop(1,"#25103F00");x.fillStyle=g;x.fillRect(0,0,W,H);
+ const P=pts.map(p=>proj(p,r));
+ P.forEach((a,i)=>{x.fillStyle="#C6A8FF99";x.fillRect(a[0],a[1],a[2]*2,a[2]*2);
+  for(let j=i+1;j<N;j++){const b=P[j],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d<110){x.strokeStyle=`rgba(135,59,255,${.3*(1-d/110)})`;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()}}});
+ for(let k=0;k<3;k++){x.strokeStyle=k?"#873BFF55":"#D5D0DE44";x.beginPath();for(let i=0;i<=80;i++){const a=i/80*6.283,v=[Math.cos(a)*.75,Math.sin(a)*.75*Math.cos(k*1.1+.4),Math.sin(a)*.75*Math.sin(k*1.1+.4)];const q=proj(v,r*3+k);i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])}x.stroke()}
+}
+function loop(t){if(!document.hidden)draw(t);requestAnimationFrame(loop)}
+addEventListener("resize",size);addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+if(calm)addEventListener("scroll",()=>{},{passive:true});size();if(!calm)requestAnimationFrame(loop);
+const io=new IntersectionObserver(a=>a.forEach(e=>e.isIntersecting&&e.target.classList.add("in")));
+document.querySelectorAll("main section:not(:first-child)>*").forEach(e=>{e.classList.add("rv");io.observe(e)});
+function tabs(host,names,pick){const d=document.createElement("div");d.className="tabs";names.forEach((n,i)=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.onclick=()=>{[...d.children].forEach(c=>c.setAttribute("aria-pressed",c===b));pick(i)};d.append(b)});host.prepend(d);d.children[0].click()}
+const pr=document.getElementById("prices");
+if(pr){const h=[...pr.querySelectorAll(":scope>h3")];const groups=h.map(a=>[a,a.nextElementSibling,a.nextElementSibling.nextElementSibling]);tabs(pr,h.map(a=>a.textContent),i=>groups.forEach((g,j)=>g.forEach(e=>e.hidden=i!==j)))}
+const wk=document.getElementById("projects");
+if(wk){const cat=["Property and hospitality","Automotive","Retail and fashion","Retail and fashion","Finance","Property and hospitality"],all=["All",...new Set(cat)];const cards=[...wk.querySelectorAll("a")];const holder=document.createElement("div");wk.before(holder);tabs(holder,all,i=>cards.forEach((c,j)=>c.hidden=i&&cat[j]!==all[i]))}
+const dev=document.getElementById("dev");
+if(dev)tabs(dev,["Desktop","Phone"],i=>dev.querySelector(".site").style.width=i?"55%":"100%");
+const so=document.getElementById("social");
+if(so){const D=[["Food",["Today’s special","Table for two?","Weekend menu"]],["Fashion",["New arrivals","Style it three ways","Weekend edit"]],["Property",["Just listed","Inside the home","Book a viewing"]],["Automotive",["Meet the model","Service tips","Test drive"]],["Beauty",["Glow routine","Before your visit","Book a slot"]],["Corporate",["Meet the team","What we do","Client questions"]]];tabs(so,D.map(d=>d[0]),i=>so.querySelector(".posts").innerHTML=D[i][1].map(s=>`<div>${s}</div>`).join(""))}
+const run=document.getElementById("run");
+if(run)run.onclick=()=>document.querySelectorAll(".flow p").forEach((p,i)=>{p.classList.remove("on");setTimeout(()=>p.classList.add("on"),i*600+50)});
+
+const q=new URLSearchParams(location.search).get("s");
+if(q) document.querySelectorAll("[name=service]").forEach(c=>c.checked=c.value===(q==="Additional services"?"Other":q));
+</script>
+</body></html>
