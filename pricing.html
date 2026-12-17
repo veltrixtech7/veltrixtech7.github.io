@@ -107,8 +107,21 @@ body::after{top:62vh;left:45vw;background:radial-gradient(closest-side,#E8C9A01f
 @keyframes drift{to{transform:translateX(22vw)}}@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}#earth{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none}
 body::before,body::after{translate:0 var(--sy,0)}
 main p,main h1,main h2,main h3{text-shadow:0 2px 14px #07060B}
-@media(max-width:760px){#earth{opacity:.6}}</style>
-</head>
+@media(max-width:760px){#earth{opacity:.6}}body{font-family:Jost,sans-serif;font-weight:300;font-size:17px}b,strong{font-weight:400}
+h1{font-family:Outfit,sans-serif;font-weight:200;letter-spacing:-.02em;text-transform:uppercase;font-size:clamp(2.3rem,7vw,5.6rem)}
+h1 em{font-style:normal;font-weight:600;color:#8B4DFF}
+h2{font-family:"Cormorant Garamond",serif;font-weight:500;letter-spacing:0;font-size:clamp(2.4rem,6vw,4.6rem)}
+h3,.line{font-family:Syne,sans-serif;font-weight:500;letter-spacing:.01em}
+.line{font-size:clamp(1.3rem,3.6vw,2.4rem)}.line small{font:300 1rem Jost,sans-serif}
+.pin h3,.step b{font:italic 500 2rem "Cormorant Garamond",serif}
+nav #links a{font:400 .85rem Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.btn,nav #links a.btn,.tabs button,.card button{font-family:"Josefin Sans",sans-serif;font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:.76rem}
+.btn{border-radius:40px}.tabs button{border-radius:40px}
+#prices h3{font:400 1.45rem Marcellus,serif;letter-spacing:.06em}
+#prices .price{font:400 2.6rem "DM Serif Display",serif;color:#E8C9A0}
+#form input,#form select,#form textarea,#form legend,#form label{font-family:Jost,sans-serif;font-weight:300}
+footer h2{font-style:italic}</style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=DM+Serif+Display&family=Josefin+Sans:wght@400;600&family=Jost:wght@300;400&family=Marcellus&family=Outfit:wght@200;300;600&family=Syne:wght@500;600&display=swap" rel="stylesheet"></head>
 <body>
 <canvas id="universe" aria-hidden="true"></canvas><canvas id="earth" aria-hidden="true"></canvas>
 <nav aria-label="Main">
